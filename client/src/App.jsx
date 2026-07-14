@@ -23,6 +23,8 @@ import Cart from "./pages/Cart";
 import MyProfiles from "./pages/MyProfiles";
 import EditProfiles from "./pages/EditProfiles";
 import Features from "./pages/Features";
+import Chatbot from "./components/Chatbot";
+
 
 const AppContent = ({ cartCount, setCartCount }) => {
   const location = useLocation();
@@ -55,6 +57,7 @@ const AppContent = ({ cartCount, setCartCount }) => {
           <Route path="notifications" element={<AdminNotifications />} />
         </Route>
       </Routes>
+      {!isAdminRoute && <Chatbot />}
     </>
   );
 };

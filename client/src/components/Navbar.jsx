@@ -19,7 +19,12 @@ const Navbar = () => {
   };
 
   const handleLogout = () => {
-    navigate("/logout"); // Redirect to the logout page
+    const confirmLogout = window.confirm("Kya aap sach mein logout karna chahte hain?");
+    if (confirmLogout) {
+      navigate("/logout"); // Redirect to the logout page
+      setIsSidebarOpen(false);
+      setIsDropdownOpen(false);
+    }
   };
 
   return (
@@ -98,41 +103,58 @@ const Navbar = () => {
           </div>
         </header>
       </div>
+      {isSidebarOpen && <div className="sidebar-overlay" onClick={toggleSidebar}></div>}
       <div className={`sidebar ${isSidebarOpen ? "open" : ""}`}>
-        <NavLink to="/" onClick={toggleSidebar}>
-          Home
-        </NavLink>
-        <NavLink to="/about" onClick={toggleSidebar}>
-          About
-        </NavLink>
-        <NavLink to="/courses" onClick={toggleSidebar}>
-          Courses
-        </NavLink>
-        <NavLink to="/notifications" onClick={toggleSidebar}>
-          Notifications
-        </NavLink>
-        <NavLink to="/contact" onClick={toggleSidebar}>
-          Contact
-        </NavLink>
-        {isLoggedIn ? (
-          <>
-            <li>
-              <NavLink to="/myprofile">My Profile</NavLink>
-            </li>
-            <li>
-              <button onClick={handleLogout}>Logout</button>
-            </li>
-          </>
-        ) : (
-          <>
-            <li>
-              <NavLink to="/login">Login</NavLink>
-            </li>
-            <li>
-              <NavLink to="/signup">SignUp</NavLink>
-            </li>
-          </>
-        )}
+        {/* Sidebar Header */}
+        <div className="sidebar-header">
+          <NavLink to="/" className="sidebar-logo" onClick={toggleSidebar}>
+            Ed<span style={{ color: "#4CAF50" }}>Tech</span>
+          </NavLink>
+          <button className="sidebar-close-btn" onClick={toggleSidebar} aria-label="Close Menu">
+            ✖
+          </button>
+        </div>
+
+        {/* Sidebar Menu Items */}
+        <div className="sidebar-menu">
+          <NavLink to="/" onClick={toggleSidebar}>
+            🏠 Home
+          </NavLink>
+          <NavLink to="/about" onClick={toggleSidebar}>
+            ℹ️ About
+          </NavLink>
+          <NavLink to="/courses" onClick={toggleSidebar}>
+            📚 Courses
+          </NavLink>
+          <NavLink to="/notifications" onClick={toggleSidebar}>
+            🔔 Notifications
+          </NavLink>
+          <NavLink to="/contact" onClick={toggleSidebar}>
+            📞 Contact
+          </NavLink>
+
+          <div className="sidebar-divider"></div>
+
+          {isLoggedIn ? (
+            <div className="sidebar-auth-section">
+              <NavLink to="/myprofile" onClick={toggleSidebar}>
+                👤 My Profile
+              </NavLink>
+              <button onClick={handleLogout} className="sidebar-logout-btn">
+                🚪 Logout
+              </button>
+            </div>
+          ) : (
+            <div className="sidebar-auth-section">
+              <NavLink to="/login" onClick={toggleSidebar}>
+                🔑 Login
+              </NavLink>
+              <NavLink to="/signup" onClick={toggleSidebar}>
+                📝 SignUp
+              </NavLink>
+            </div>
+          )}
+        </div>
       </div>
     </>
   );
